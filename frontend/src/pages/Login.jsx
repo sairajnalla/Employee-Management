@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { apiUrl } from '../config';
 
 function Login({ setUser }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -14,7 +15,7 @@ function Login({ setUser }) {
     e.preventDefault();
     if (isLogin) {
       try {
-        const response = await fetch('http://localhost:8080/api/employees/login', {
+        const response = await fetch(apiUrl('/api/employees/login'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
@@ -34,7 +35,7 @@ function Login({ setUser }) {
       }
     } else {
       try {
-        const response = await fetch('http://localhost:8080/api/employees/signup', {
+        const response = await fetch(apiUrl('/api/employees/signup'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 

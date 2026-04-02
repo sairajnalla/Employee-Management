@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Video, Phone, Calendar as CalendarIcon, UserCheck, X } from 'lucide-react';
+import { Video, Phone, Calendar as CalendarIcon, X } from 'lucide-react';
+import { apiUrl } from '../config';
 
 function Meetings({ user }) {
   const [employees, setEmployees] = useState([]);
   const [activeCall, setActiveCall] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/employees')
+    fetch(apiUrl('/api/employees'))
       .then(res => res.json())
       .then(data => setEmployees(data))
       .catch(err => console.error(err));

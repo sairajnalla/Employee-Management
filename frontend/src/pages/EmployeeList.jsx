@@ -3,6 +3,7 @@ import { Edit2, Trash2, Plus } from 'lucide-react';
 import EmployeeModal from '../components/EmployeeModal';
 import EmployeeProfileModal from '../components/EmployeeProfileModal';
 import ChatBox from '../components/ChatBox';
+import { apiUrl } from '../config';
 
 function EmployeeList({ user }) {
   const [employees, setEmployees] = useState([]);
@@ -12,7 +13,7 @@ function EmployeeList({ user }) {
   const [profileEmployee, setProfileEmployee] = useState(null);
 
   const fetchEmployees = () => {
-    fetch('http://localhost:8080/api/employees')
+    fetch(apiUrl('/api/employees'))
       .then(res => res.json())
       .then(data => setEmployees(data))
       .catch(err => console.error(err));
@@ -24,14 +25,14 @@ function EmployeeList({ user }) {
 
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this employee?")) {
-      await fetch(`http://localhost:8080/api/employees/${id}`, { method: 'DELETE' });
+      await fetch(apiUrl(`/api/employees/${id}`), { method: 'DELETE' });
       fetchEmployees();
     }
   };
 
   const handleSaveEmployee = async (employeeData) => {
     const isEditing = employeeData.id != null;
-    const url = isEditing ? `http://localhost:8080/api/employees/${employeeData.id}` : 'http://localhost:8080/api/employees/signup';
+    const url = isEditing ? apiUrl(`/api/employees/${employeeData.id}`) : apiUrl('/api/employees/signup');
     const method = isEditing ? 'PUT' : 'POST';
 
     await fetch(url, {

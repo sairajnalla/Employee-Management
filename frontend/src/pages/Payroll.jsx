@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Download, Calculator } from 'lucide-react';
+import { apiUrl } from '../config';
 
 function Payroll() {
   const [employees, setEmployees] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/employees')
+    fetch(apiUrl('/api/employees'))
       .then(res => res.json())
       .then(data => setEmployees(data))
       .catch(err => console.error(err));
